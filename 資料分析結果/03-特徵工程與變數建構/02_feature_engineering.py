@@ -20,8 +20,8 @@ import numpy as np
 import pandas as pd
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-INPUT_CSV = os.path.join(BASE_DIR, "01-資料拆解與合併", "01_merged_tej_data.csv")
-OUTPUT_CSV = os.path.join(BASE_DIR, "02-特徵工程與變數建構", "02_features_data.csv")
+INPUT_CSV = os.path.join(BASE_DIR, "02-資料拆解與合併", "01_merged_tej_data.csv")
+OUTPUT_CSV = os.path.join(BASE_DIR, "03-特徵工程與變數建構", "02_features_data.csv")
 
 # 營業費用衡量：主分析用「營業費用」欄；穩健性另建「推銷費用+管理費用」
 SGA_MAIN_COL = "營業費用"

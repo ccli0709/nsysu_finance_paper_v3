@@ -23,7 +23,7 @@ from generate_full_paper import (
 )
 
 EDITED_DOC_PATH = r"d:\Repositories\nsysu_finance_paper_v3\論文生成結果\編輯版本.docx"
-OUTPUT_DOC_PATH = r"d:\Repositories\nsysu_finance_paper_v3\論文生成結果\企業水資源管理與廢棄物處理對成本僵固性之影響_20261114_正式修訂版.docx"
+OUTPUT_DOC_PATH = r"d:\Repositories\nsysu_finance_paper_v3\論文生成結果\企業水資源管理與廢棄物處理對成本僵固性之影響_20261115_時間落差校正版.docx"
 
 def main():
     print("1. 讀取實證數據...")
@@ -87,15 +87,24 @@ def main():
         ch5_node.addprevious(elem_clone)
     print(f"   已成功插入新第四章 {len(new_ch4_elements)} 個 XML 節點！")
 
-    print("5. 檢查並校正第 5 章殘存之禁用詞彙與格式細節...")
+    print("5. 檢查並校正摘要與第 5 章殘存之舊數值、禁用詞彙與格式細節...")
+    replacements = [
+        ("研訂更為嚴謹之", "研訂更為客觀標準之"),
+        ("-0.0914, t = -2.11, p < 0.05", "-0.0813, t = -1.97, p < 0.05"),
+        ("-0.0503, t = -1.76, p < 0.10", "-0.0520, t = -1.81, p < 0.10"),
+    ]
+    replaced_count = 0
     for p in doc.paragraphs:
-        if '研訂更為嚴謹之' in p.text:
-            for r in p.runs:
-                if '研訂更為嚴謹之' in r.text:
-                    r.text = r.text.replace('研訂更為嚴謹之', '研訂更為客觀標準之')
-                if '漂綠風險。。' in r.text:
-                    r.text = r.text.replace('漂綠風險。。', '漂綠風險。')
-            print("   已校正 P283 政策建議中之『嚴謹』為『客觀標準』並修正連續雙句號。")
+        for old_s, new_s in replacements:
+            if old_s in p.text:
+                for r in p.runs:
+                    if old_s in r.text:
+                        r.text = r.text.replace(old_s, new_s)
+                        replaced_count += 1
+        for i in range(len(p.runs) - 1):
+            if p.runs[i].text.endswith("。") and p.runs[i + 1].text.startswith("。"):
+                p.runs[i + 1].text = p.runs[i + 1].text[1:]
+    print(f"   已校正摘要與第 5 章中 {replaced_count} 處數值與文字細節，並修復跨 run 連續雙句號。")
 
     print(f"6. 儲存新版論文至：{OUTPUT_DOC_PATH}...")
     doc.save(OUTPUT_DOC_PATH)

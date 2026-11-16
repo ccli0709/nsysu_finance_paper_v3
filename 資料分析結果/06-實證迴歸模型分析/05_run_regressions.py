@@ -28,9 +28,9 @@ if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-INPUT_CSV = os.path.join(BASE_DIR, "04-模型變數與交乘項建構", "04_model_data.csv")
-OUT_TXT = os.path.join(BASE_DIR, "05-實證迴歸模型分析", "05_regression_results.txt")
-OUT_COEF = os.path.join(BASE_DIR, "05-實證迴歸模型分析", "05_regression_coef.csv")
+INPUT_CSV = os.path.join(BASE_DIR, "05-模型變數與交乘項建構", "04_model_data.csv")
+OUT_TXT = os.path.join(BASE_DIR, "06-實證迴歸模型分析", "05_regression_results.txt")
+OUT_COEF = os.path.join(BASE_DIR, "06-實證迴歸模型分析", "05_regression_coef.csv")
 
 CONTROL_INT = ["SIZE_D_dREV", "AI_D_dREV", "EI_D_dREV",
                "ROA_D_dREV", "LEV_D_dREV", "SUCC_DEC_D_dREV"]

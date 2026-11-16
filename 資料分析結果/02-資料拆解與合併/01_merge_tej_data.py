@@ -22,8 +22,8 @@ import numpy as np
 # 設定：原始資料集檔名與欄位（資料更新時在此登記）
 # ----------------------------------------------------------------------------
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DATA_DIR = os.path.join(BASE_DIR, "00-原始資料")
-OUTPUT_CSV = os.path.join(BASE_DIR, "01-資料拆解與合併", "01_merged_tej_data.csv")
+DATA_DIR = os.path.join(BASE_DIR, "01-TEJ原始資料")
+OUTPUT_CSV = os.path.join(BASE_DIR, "02-資料拆解與合併", "01_merged_tej_data.csv")
 
 FIN_ZIP = "TEJ20260723012741.zip"      # IFRS 以合併為主財務(單季)-一般產業Ⅳ
 WATER_ZIP = "TEJ20260723014020.zip"    # TESG 環境構面-企業用水量（年度）
@@ -33,14 +33,14 @@ WASTE_ESG_ZIP = "TEJ20260727061428.zip"   # TESG ESG-廢棄物揭露（年月）
 WASTE_QTY_ZIP = "TEJ20260727062055.zip"   # TESG-廢棄物量/密集度/認證（年度）
 WASTE_FINE_ZIP = "TEJ20260727063019.zip"  # TESG-廢棄物罰鍰次數（年度）
 # v5 新增：wcsr30a 列管事業污染源裁處資料（明細，含「裁處金額」與污染類別）
-FINE_DETAIL_ZIP = os.path.join("新增裁處資料", "TEJ20260801102736.zip")
+FINE_DETAIL_ZIP = "TEJ20260801102736.zip"
 
 # 財務：流量變數（同年四季加總，需四季齊全）
-FIN_FLOW_COLS = ["營業費用", "推銷費用", "管理費用", "研究發展費", "營業收入淨額"]
+# 註：ROA(A) 與 ROA(C) 為單季未年化比率，移至此處進行四季加總，以獲取精準之全年度累計年化資產報酬率
+FIN_FLOW_COLS = ["營業費用", "推銷費用", "管理費用", "研究發展費", "營業收入淨額", "ROA(C)稅前息前折舊前", "ROA(A)稅後息前"]
 # 財務：存量／比率變數（取年末 Q4 該季值）
 FIN_STOCK_COLS = [
     "資產總額", "員工人數-母公司",
-    "ROA(C)稅前息前折舊前", "ROA(A)稅後息前",
     "負債比率", "總負債/總淨值",
 ]
 REQUIRE_FULL_YEAR = True   # 流量需四季齊全才視為有效年度值

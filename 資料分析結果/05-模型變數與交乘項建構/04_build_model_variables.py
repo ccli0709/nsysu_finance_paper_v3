@@ -20,9 +20,9 @@ import numpy as np
 import pandas as pd
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-INPUT_CSV = os.path.join(BASE_DIR, "03-樣本篩選與產業統計", "03_sample_data.csv")
-OUTPUT_CSV = os.path.join(BASE_DIR, "04-模型變數與交乘項建構", "04_model_data.csv")
-OUTPUT_MAP = os.path.join(BASE_DIR, "04-模型變數與交乘項建構", "04_var_mapping.csv")
+INPUT_CSV = os.path.join(BASE_DIR, "04-樣本篩選與產業統計", "03_sample_data.csv")
+OUTPUT_CSV = os.path.join(BASE_DIR, "05-模型變數與交乘項建構", "04_model_data.csv")
+OUTPUT_MAP = os.path.join(BASE_DIR, "05-模型變數與交乘項建構", "04_var_mapping.csv")
 
 # 模型欄位（優先取縮尾 _w 版本）
 Y_COL = "dLNSGA_w"          # 應變數 ΔLNSGA
@@ -172,7 +172,7 @@ def main():
     ]
     pd.DataFrame(mapping, columns=["安全欄名", "定義", "角色"]).to_csv(
         OUTPUT_MAP, index=False, encoding="utf-8-sig")
-    dens_df.to_csv(os.path.join(BASE_DIR, "04-模型變數與交乘項建構", "04_industry_wateruse.csv"), index=False, encoding="utf-8-sig")
+    dens_df.to_csv(os.path.join(BASE_DIR, "05-模型變數與交乘項建構", "04_industry_wateruse.csv"), index=False, encoding="utf-8-sig")
 
     # 摘要
     print("===== 建模變數摘要 =====")

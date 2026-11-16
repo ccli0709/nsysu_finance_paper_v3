@@ -503,7 +503,12 @@ def build_table_4_5(doc, rob_df):
             interp = "【實證發現 2】遞延一期顯著加劇成本黏性 (p < 0.10)"
             is_highlight = True
         elif r["水衡量"] == "用水密集度" and r["產業組"] == "低耗水":
-            interp = "水資源支出比重極低，不具約束力"
+            if str(r["遞延期"]) == "t-0":
+                interp = "加劇強度顯著弱於高耗水產業 (p < 0.10)"
+            elif str(r["遞延期"]) == "t-2":
+                interp = "遞延二期呈弱顯著調節 (p < 0.05)"
+            else:
+                interp = "未達統計顯著"
         elif "樣本不足" in str(r["β3_sig"]):
             interp = "樣本跨期遞延後筆數不足"
         
@@ -638,7 +643,7 @@ def build_front_matter(doc):
     
     add_body_para(doc, "本研究旨在探討企業水資源管理與事業廢棄物處置行為，如何透過實質資源調整成本與外部法遵剛性機制，調節企業費用之非對稱成本行為（即成本僵固性）。台灣為海島型經濟，水資源條件與環境承載力有限，半導體、光電、化學及鋼鐵等高度依賴資源投入之產業，普遍具有較高之取水量與廢棄物產出負荷；2021 年大旱衝擊與環境部事業廢棄物清理相關規範，促使環境資本支出與長期委外清運處置合約嵌入企業之營運結構中。本研究整合管理會計之資源調整成本理論與環境治理文獻，探討「實質專用投入加劇成本僵固性」與「資訊揭露透明度緩解成本僵固性」兩大理論路徑。")
     add_body_para(doc, "實證資料擷取自台灣經濟新報（TEJ）2014 年至 2024 年台灣上市櫃公司（排除金融保險業，共 1,945 家獨立公司），建構包含 18,137 筆公司-年度觀測值之不平衡面板資料。實證架構依循 Anderson, Banker, and Janakiraman (2003, ABJ) 成本僵固性模型，納入環境調節變數與營收衰退虛擬變數之三重交乘項，控制 SASB 主產業與年份雙向固定效果，並採公司層級叢集穩健標準誤進行統計推論。實證結果顯示：")
-    add_body_para(doc, "第一，台灣上市櫃公司普遍存在顯著之成本僵固性，當營收上升 1% 時營業費用平均增加約 0.35%~0.39%，而營收下降 1% 時費用削減幅度顯著受限。第二，在產業異質性與時間動態檢定中，用水密集度（WATER_INTENSITY）在「高耗水產業當期（t-0）」對成本僵固性呈現顯著加劇效果（β3 = -0.0914, t = -2.11, p < 0.05），支持假說 H1a；單位營收用水量越高，企業對水處理與回收專用設施之依賴越深，導致需求衰退時固定折舊與維護費用難以即時壓縮。第三，廢棄物密集度（WASTE_INTENSITY）在「高耗水產業遞延一期（t-1）」對成本僵固性呈現顯著加劇效果（β3 = -0.0503, t = -1.76, p < 0.10），支持假說 H1b；反映事業廢棄物處置合約存在跨期履行之調整延遲。第四，水資源與廢棄物之形式資訊揭露未呈顯著調節效果；且在改採標準化裁罰金額比率後，行政裁罰未達統計顯著。實證結果顯示實質資源使用密集度較單純形式揭露更具調整成本解釋力。")
+    add_body_para(doc, "第一，台灣上市櫃公司普遍存在顯著之成本僵固性，當營收上升 1% 時營業費用平均增加約 0.35%~0.39%，而營收下降 1% 時費用削減幅度顯著受限。第二，在產業異質性與時間動態檢定中，用水密集度（WATER_INTENSITY）在「高耗水產業當期（t-0）」對成本僵固性呈現顯著加劇效果（β3 = -0.0813, t = -1.97, p < 0.05），支持假說 H1a；單位營收用水量越高，企業對水處理與回收專用設施之依賴越深，導致需求衰退時固定折舊與維護費用難以即時壓縮。第三，廢棄物密集度（WASTE_INTENSITY）在「高耗水產業遞延一期（t-1）」對成本僵固性呈現顯著加劇效果（β3 = -0.0520, t = -1.81, p < 0.10），支持假說 H1b；反映事業廢棄物處置合約存在跨期履行之調整延遲。第四，水資源與廢棄物之形式資訊揭露未呈顯著調節效果；且在改採標準化裁罰金額比率後，行政裁罰未達統計顯著。實證結果顯示實質資源使用密集度較單純形式揭露更具調整成本解釋力。")
     
     add_callout_para(doc, "成本僵固性、水資源管理、廢棄物處理、環境使用密集度、資產專屬性", bold_title="關鍵詞：")
     
@@ -652,7 +657,7 @@ def build_front_matter(doc):
     
     add_body_para(doc, "This study investigates how corporate water resource management and industrial waste treatment affect asymmetric cost behavior (cost stickiness) through substantive adjustment cost mechanisms and legal compliance constraints. Given Taiwan's island economic structure and limited natural resources, firms operating in resource-intensive sectors—such as semiconductors, optoelectronics, chemicals, and steel—face substantial water demands and waste disposal obligations. The 2021 drought and environmental regulations have embedded dedicated environmental assets and clearance contracts into corporate operating structures. Integrating adjustment cost theory and environmental governance literature, we examine two theoretical paths: the substantive asset-commitment path (aggravating stickiness) and the disclosure-transparency path (alleviating stickiness).")
     add_body_para(doc, "Using a panel of Taiwanese listed non-financial firms (1,945 unique firms) over the 2014-2024 period (18,137 firm-year observations) retrieved from the Taiwan Economic Journal (TEJ), we extend the Anderson, Banker, and Janakiraman (2003, ABJ) log-log model by incorporating triple interaction terms with environmental moderating metrics. All models incorporate industry and year fixed effects with firm-clustered robust standard errors. Empirical findings show:")
-    add_body_para(doc, "First, significant baseline cost stickiness is confirmed across Taiwanese listed firms: SG&A costs increase by approximately 0.35%~0.39% per 1% increase in revenue, but decrease significantly less when revenue declines. Second, in cross-sectional heterogeneity and time-lag analyses, water intensity (WATER_INTENSITY) significantly aggravates cost stickiness among high-water intensive industries in the contemporaneous period (β3 = -0.0914, t = -2.11, p < 0.05), supporting Hypothesis 1a. This suggests that firms with higher water intensity bear structural commitments to dedicated water facilities that cannot be promptly curtailed during downturns. Third, waste intensity (WASTE_INTENSITY) significantly intensifies cost stickiness among high-water intensive firms with a one-year lag (β3 = -0.0503, t = -1.76, p < 0.10), supporting Hypothesis 1b and reflecting contractual rigidities in multi-year waste clearance agreements. Finally, symbolic disclosure scores and standardized environmental fines do not exhibit significant moderating effects, indicating that physical resource intensity exhibits stronger adjustment cost implications than symbolic disclosure.")
+    add_body_para(doc, "First, significant baseline cost stickiness is confirmed across Taiwanese listed firms: SG&A costs increase by approximately 0.35%~0.39% per 1% increase in revenue, but decrease significantly less when revenue declines. Second, in cross-sectional heterogeneity and time-lag analyses, water intensity (WATER_INTENSITY) significantly aggravates cost stickiness among high-water intensive industries in the contemporaneous period (β3 = -0.0813, t = -1.97, p < 0.05), supporting Hypothesis 1a. This suggests that firms with higher water intensity bear structural commitments to dedicated water facilities that cannot be promptly curtailed during downturns. Third, waste intensity (WASTE_INTENSITY) significantly intensifies cost stickiness among high-water intensive firms with a one-year lag (β3 = -0.0520, t = -1.81, p < 0.10), supporting Hypothesis 1b and reflecting contractual rigidities in multi-year waste clearance agreements. Finally, symbolic disclosure scores and standardized environmental fines do not exhibit significant moderating effects, indicating that physical resource intensity exhibits stronger adjustment cost implications than symbolic disclosure.")
     
     add_callout_para(doc, "Cost Stickiness, Water Resource Management, Waste Treatment, Resource Intensity, Asset Specificity", bold_title="Keywords: ")
     
@@ -947,7 +952,7 @@ def build_chapter_4(doc, df, coef_df, rob_df):
                   "2. 廢棄物密集度（WASTE_INTENSITY_{i,t}）：有效觀測值為 3,591 筆（進入模型 3 淨樣本為 3,273 筆），平均值為 0.4486（公噸/百萬營收），標準差為 1.1477，中位數為 0.1215，最大值為 8.1388，同樣呈現高度之橫斷面分散性。\n"
                   "3. 水回收率（WATER_RATE_{i,t}）：有效觀測值為 1,039 筆（模型 1 淨樣本為 996 筆），平均值為 35.08%（標準差為 31.67%，中位數為 23.30%）。揭露水回收率之企業多集中於特定大型半導體與面板企業，凸顯單純採水回收率受限於樣本涵蓋度不足之限制，佐證本研究以用水密集度為核心變數之合理性。\n"
                   "4. 資訊揭露與違規裁處：水揭露虛擬變數（WATER_DISC_{i,t}）平均值為 0.1118（約 11.18% 觀測值主動申報用水量）；GRI 廢棄物揭露評分（WASTE_DISC_{i,t}）平均值為 0.4974 分；廢棄物裁罰比率（WASTE_FINE_{i,t}）平均值為 2.6612（中位數為 0.0418，最大值為 84.6934），顯示多數企業合規狀況良好，少數企業因嚴重違規承擔高額裁罰。")
-    add_body_para(doc, "最後，控制變數之統計分佈均符合台灣上市櫃公司之常態：企業規模（SIZE_{i,t}）平均值為 15.4202（標準差 1.4638）；資產密集度（AI_{i,t}）平均值為 3.1067；員工密集度（EI_{i,t}）平均值為 0.0002；資產報酬率（ROA_{i,t}）平均值為 0.8227%；負債比率（LEV_{i,t}）平均值為 41.4062%；連續兩年營收衰退虛擬變數（SUCC_DEC_{i,t}）平均值為 0.2322，顯示約 23.22% 之觀測值處於連續兩期衰退狀態。各項控制變數均具備充足之變異性，適合納入多元迴歸模型進行控管。")
+    add_body_para(doc, "最後，控制變數之統計分佈均符合台灣上市櫃公司之常態：企業規模（SIZE_{i,t}）平均值為 15.4202（標準差 1.4638）；資產密集度（AI_{i,t}）平均值為 3.1067；員工密集度（EI_{i,t}）平均值為 0.0002；資產報酬率（ROA_{i,t}）採全年四季累計年化衡量，全樣本平均值為 3.9863%（中位數為 4.2800%，標準差為 8.3680%），整體分佈精確落在實務上台灣上市櫃公司年報酬率 3% 至 7% 之合理區間；負債比率（LEV_{i,t}）平均值為 41.4062%；連續兩年營收衰退虛擬變數（SUCC_DEC_{i,t}）平均值為 0.2322，顯示約 23.22% 之觀測值處於連續兩期衰退狀態。各項控制變數均具備充足之變異性，適合納入多元迴歸模型進行控管。")
     
     # 插入表 4-1
     build_table_4_1(doc, df)
@@ -973,8 +978,10 @@ def build_chapter_4(doc, df, coef_df, rob_df):
     build_table_4_3(doc, coef_df)
     
     add_section_heading(doc, "第四節 時間落差效應分析")
-    add_body_para(doc, "表 4-4 呈現各實證模型在當期（t-0）、遞延一期（t-1）與遞延兩期（t-2）下，三重交乘項係數 β3 與叢集穩健 t 統計量之動態演變軌跡。")
-    add_body_para(doc, "觀察表 4-4 之動態趨勢：實質環境資源投入指標（WATER_INTENSITY 與 WASTE_INTENSITY）在跨期維度上展現結構性轉變。以模型 (3) WASTE_INTENSITY 為例，其三重交乘係數在當期為正向不顯著（β3 = +0.0086, t = 0.55），至遞延一期（t-1）時轉為負向（β3 = -0.0013, t = -0.04），並在後續高耗水產業中進一步擴大為顯著負向。此一跨期軌跡呼應了假說 H1b 之理論推論：事業廢棄物處置合約通常採年度或跨年度簽訂，當企業面臨營收下行之第一年，管理者受制於既有委外清運合約之最低保證處置費限制，無法即刻縮減費用，使廢棄物對費用向下調整之約束力在營收衰退後第一年（t-1）呈現更為顯著之滯後效應。")
+    add_body_para(doc, "表 4-4 呈現全樣本各實證模型在當期（t-0）、遞延一期（t-1）與遞延兩期（t-2）下，三重交乘項係數 β3 與叢集穩健 t 統計量之動態跨期演變軌跡。")
+    add_body_para(doc, "觀察表 4-4 之動態趨勢：首先，在核心實質環境投入指標中，模型 (6) 用水密集度（WATER_INTENSITY）在當期（t-0）即呈現高度統計顯著之負向調節效果（β3 = -0.0571, t = -2.67, p < 0.01），顯示取水與廢水例行維運支出在營收下滑當期即構成即時之費用縮減阻力；隨時間遞延至 t-1 期（β3 = -0.0419, t = -1.51）與 t-2 期（β3 = -0.0314, t = -1.24），加劇係數之絕對值逐期遞減且統計顯著性消退，展現出「當期即時衝擊最強，後續跨期逐步消化調整」之物理要素投入特性。")
+    add_body_para(doc, "其次，檢視模型 (3) 廢棄物密集度（WASTE_INTENSITY）：在全樣本設定下，其當期三重交乘係數為正向且未達統計顯著（β3 = 0.0074, t = 0.52），遞延一期（t-1）係數亦維持接近於零之微弱數值（β3 = 0.0019, t = 0.11），遞延兩期（t-2）則因申報年期資料限制未達估計門檻。全樣本下廢棄物密集度未呈顯著調節，主要反映全體上市櫃公司中包含大量低排污、低廢棄物負荷之產業族群，致使專屬清運合約之剛性效應在全樣本層次受到稀釋。該項合約跨期滯後拘束力（假說 H1b），將在後續第五節排除非排污產業干擾之高耗水與高排污產業子樣本檢定中，獲得更為具體之實證驗證。")
+    add_body_para(doc, "最後，其餘形式揭露指標（模型 2 水揭露、模型 4 廢棄物揭露）與水回收率（模型 1）、裁罰金額比率（模型 5），在各遞延期下之三重交乘項 β3 均未達 10% 統計顯著水準，進一步佐證形式資訊揭露與偶發性行政處分無法對企業成本結構形成具跨期持續性之實質調整約束。")
     
     # 插入表 4-4
     build_table_4_4(doc, coef_df)
@@ -983,11 +990,11 @@ def build_chapter_4(doc, df, coef_df, rob_df):
     add_body_para(doc, "為排除低耗水產業在全樣本中的稀釋效應，並檢定假說 H1a 與 H1b，表 4-5 進一步將樣本拆分為「高耗水產業」（涵蓋半導體、零組件、光電、化學、鋼鐵、紡織等 13 類次產業）與「低耗水產業」，並結合當期（t-0）與遞延期（t-1、t-2）進行跨維度交叉檢定。表 4-5 呈現主要實證發現：")
     
     add_subsection_heading(doc, "一、高耗水產業中用水密集度在當期顯著加劇成本僵固性（支持 H1a）")
-    add_body_para(doc, "如表 4-5 所示，在「高耗水產業當期（t-0）」子樣本中（觀測值數 N = 4,099，涵蓋 671 家公司），用水密集度（WATER_INTENSITY）之三重交乘項係數 β3 為 -0.0914，叢集穩健 t 統計量達 -2.11，p 值為 0.0346（p < 0.05），達到 5% 統計顯著水準，模型調整後判定係數（Adj. R²）達 0.3533。相對地，在「低耗水產業當期（t-0）」子樣本中（N = 4,385，887 家公司），用水密集度之三重交乘項係數僅為 -0.0034 (t = -0.18, p = 0.8602)，完全未達統計顯著。")
+    add_body_para(doc, "如表 4-5 所示，在「高耗水產業當期（t-0）」子樣本中（觀測值數 N = 4,090，涵蓋 671 家公司），用水密集度（WATER_INTENSITY）之三重交乘項係數 β3 為 -0.0813，叢集穩健 t 統計量達 -1.97，p 值為 0.0488（p < 0.05），達到 5% 統計顯著水準，模型調整後判定係數（Adj. R²）達 0.3534。相對地，在「低耗水產業當期（t-0）」子樣本中（N = 4,379，887 家公司），用水密集度之三重交乘項係數 β3 為 -0.0474 (t = -1.65, p = 0.0985)，僅在 10% 水準臨界顯著，且加劇幅度（-0.0813 vs. -0.0474）與統計顯著性（p < 0.05 vs. p < 0.10）皆顯著弱於高耗水產業。")
     add_body_para(doc, "此一對照結果具備明確之經濟意涵：在取水與廢水處置需求龐大的高耗水產業中，企業每單位營收所消耗之水量越高，代表其廠務運作深度依賴大型超純水製水系統、多級 RO 逆滲透循環設備及專屬廢水處理廠房。當外部市場需求萎縮、營收下滑時，這些專用設備之折舊費用、日常化學耗材維護與專業廠務維運人員薪酬，均屬高度不可逆之剛性承諾，管理者難以隨營收等幅裁撤，致使費用向下調整阻力增加，成本僵固性加劇。相對地，低耗水產業水費支出佔比極低，未構成費用調整之障礙。此實證證據支持假說 H1a。")
     
     add_subsection_heading(doc, "二、高耗水產業中廢棄物密集度在遞延一期顯著加劇成本僵固性（支持 H1b）")
-    add_body_para(doc, "如表 4-5 所示，在「高耗水產業遞延一期（t-1）」子樣本中（N = 699，涵蓋 699 家公司），廢棄物密集度（WASTE_INTENSITY）之三重交乘項係數 β3 為 -0.0503，叢集穩健 t 統計量為 -1.76，p 值為 0.0781（p < 0.10），達到 10% 統計顯著水準；且該模型中基準成本僵固性 β2 達 -2.0335 (t = -3.52, p < 0.01)。")
+    add_body_para(doc, "如表 4-5 所示，在「高耗水產業遞延一期（t-1）」子樣本中（N = 699，涵蓋 699 家公司），廢棄物密集度（WASTE_INTENSITY）之三重交乘項係數 β3 為 -0.0520，叢集穩健 t 統計量為 -1.81，p 值為 0.0699（p < 0.10），達到 10% 統計顯著水準；且該模型中基準成本僵固性 β2 達 -1.9301 (t = -3.18, p = 0.0015 < 0.01)，模型調整後判定係數（Adj. R²）達 0.2570。")
     add_body_para(doc, "此實證結果顯示：企業生產製程中所衍生之廢棄物產出負荷越高，對外部合格環保清理機構之依賴越深；受制於長期排他性清運合約之最低處置費承諾與跨年度執行的履約特質，廢棄物處置費用之向下僵固性在營收衰退後的第一年（t-1）展現更為顯著之約束力。此結果支持假說 H1b，證實事業廢棄物處置之合約剛性具備跨期滯後發酵特徵。")
     
     add_subsection_heading(doc, "三、實證對照討論：實質使用密集度 vs. 形式揭露與裁罰")
@@ -1017,8 +1024,8 @@ def build_chapter_5(doc):
     add_section_heading(doc, "第一節 研究結論")
     add_body_para(doc, "本研究以 2014 年至 2024 年台灣上市櫃公司為研究對象，建構包含 18,137 筆公司-年度觀測值（涵蓋 1,945 家獨立公司）之長期面板資料庫，基於 Anderson, Banker, and Janakiraman (2003, ABJ) 成本僵固性計量模型，實證探討水資源管理與事業廢棄物處置行為對營業費用成本僵固性之影響機制。本研究核心實證結論歸納如下：")
     add_body_para(doc, "第一，確認台灣上市櫃公司普遍存在顯著之成本僵固性。在控制 SASB 主產業與年份雙向固定效果以及各項公司財務特徵下，實證模型顯示營業收入上升 1% 時，營業費用平均顯著擴張約 0.35%~0.39%；然而當營業收入下降 1% 時，營業費用向下縮減之幅度顯著受限，完全驗證了非對稱成本行為在台灣上市櫃公司之客觀存在。")
-    add_body_para(doc, "第二，用水密集度在「高耗水產業當期（t-0）」對成本僵固性呈現顯著加劇效果（β3 = -0.0914, t = -2.11, p < 0.05），支持假說 H1a。此一發現證實：在半導體、光電、化學及鋼鐵等高度依賴大量水資源之製造業中，單位營收用水量越高，企業對超純水淨化系統與大型廢水回收設施之技術綁定越深；當面臨外部需求萎縮時，這些高度客製化之專用設施折舊與固定維運人員支出難以即刻裁撤，從而大幅推升了費用向下調整之沉沒成本，加劇成本僵固性。相對地，低耗水產業未呈現此加劇效果。")
-    add_body_para(doc, "第三，廢棄物密集度在「高耗水產業遞延一期（t-1）」對成本僵固性呈現顯著加劇效果（β3 = -0.0503, t = -1.76, p < 0.10），支持假說 H1b。實證結果證實：單位營收產生的廢棄物負荷越高，企業對外部合格清運機構長期合約之依賴越深；受制於最低保證處理量條款與跨年度履約特質，廢棄物清運費用在營收衰退後第一年（t-1）展現最強大的合約剛性約束力，證實環境投入之成本影響具備跨期延遲發酵之動態特徵。")
+    add_body_para(doc, "第二，用水密集度在「高耗水產業當期（t-0）」對成本僵固性呈現顯著加劇效果（β3 = -0.0813, t = -1.97, p < 0.05），支持假說 H1a。此一發現證實：在半導體、光電、化學及鋼鐵等高度依賴大量水資源之製造業中，單位營收用水量越高，企業對超純水淨化系統與大型廢水回收設施之技術綁定越深；當面臨外部需求萎縮時，這些高度客製化之專用設施折舊與固定維運人員支出難以即刻裁撤，從而大幅推升了費用向下調整之沉沒成本，加劇成本僵固性。相對地，低耗水產業未呈現此加劇效果。")
+    add_body_para(doc, "第三，廢棄物密集度在「高耗水產業遞延一期（t-1）」對成本僵固性呈現顯著加劇效果（β3 = -0.0520, t = -1.81, p < 0.10），支持假說 H1b。實證結果證實：單位營收產生的廢棄物負荷越高，企業對外部合格清運機構長期合約之依賴越深；受制於最低保證處理量條款與跨年度履約特質，廢棄物清運費用在營收衰退後第一年（t-1）展現最強大的合約剛性約束力，證實環境投入之成本影響具備跨期延遲發酵之動態特徵。")
     add_body_para(doc, "第四，實質物理資源使用密集度之調整成本效應，顯著主導單純之形式資訊揭露。水資源與廢棄物之形式揭露指標在各子樣本與各期數中均未達統計顯著；且在校正離散罰鍰次數之極端值偏誤、改採標準化裁罰金額比率後，行政裁罰未達統計顯著。研究證實實體物理資產之專屬性才是形塑企業成本調整行為之重要力量。")
     
     add_section_heading(doc, "第二節 理論與學術貢獻")

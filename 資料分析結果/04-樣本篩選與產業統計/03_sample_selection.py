@@ -19,9 +19,9 @@ import numpy as np
 import pandas as pd
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-INPUT_CSV = os.path.join(BASE_DIR, "02-特徵工程與變數建構", "02_features_data.csv")
-OUTPUT_SAMPLE = os.path.join(BASE_DIR, "03-樣本篩選與產業統計", "03_sample_data.csv")
-OUTPUT_STATS = os.path.join(BASE_DIR, "03-樣本篩選與產業統計", "03_industry_stats.csv")
+INPUT_CSV = os.path.join(BASE_DIR, "03-特徵工程與變數建構", "02_features_data.csv")
+OUTPUT_SAMPLE = os.path.join(BASE_DIR, "04-樣本篩選與產業統計", "03_sample_data.csv")
+OUTPUT_STATS = os.path.join(BASE_DIR, "04-樣本篩選與產業統計", "03_industry_stats.csv")
 
 # 篩選參數
 START_YEAR = 2014
