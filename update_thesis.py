@@ -23,7 +23,7 @@ from generate_full_paper import (
 )
 
 EDITED_DOC_PATH = r"d:\Repositories\nsysu_finance_paper_v3\論文生成結果\編輯版本.docx"
-OUTPUT_DOC_PATH = r"d:\Repositories\nsysu_finance_paper_v3\論文生成結果\企業水資源管理與廢棄物處理對成本僵固性之影響_20261115_時間落差校正版.docx"
+OUTPUT_DOC_PATH = r"d:\Repositories\nsysu_finance_paper_v3\論文生成結果\企業水資源管理與廢棄物處理對成本僵固性之影響_20261116_實證校正版.docx"
 
 def main():
     print("1. 讀取實證數據...")
@@ -87,11 +87,13 @@ def main():
         ch5_node.addprevious(elem_clone)
     print(f"   已成功插入新第四章 {len(new_ch4_elements)} 個 XML 節點！")
 
-    print("5. 檢查並校正摘要與第 5 章殘存之舊數值、禁用詞彙與格式細節...")
+    print("5. 檢查並校正前文、摘要與第 5 章殘存之舊數值、禁用詞彙與格式細節...")
     replacements = [
         ("研訂更為嚴謹之", "研訂更為客觀標準之"),
         ("-0.0914, t = -2.11, p < 0.05", "-0.0813, t = -1.97, p < 0.05"),
         ("-0.0503, t = -1.76, p < 0.10", "-0.0520, t = -1.81, p < 0.10"),
+        ("8,484", "8,469"),
+        ("996", "993"),
     ]
     replaced_count = 0
     for p in doc.paragraphs:
